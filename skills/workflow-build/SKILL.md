@@ -1,6 +1,6 @@
 ---
 name: workflow-build
-description: Build or resume an approved plan as one orchestrator with parallel workers and a state file that survives restarts. Use when the user says to build, start or resume a plan.
+description: Build or resume an approved plan as one orchestrator with parallel workers and a state file that survives restarts. Use when the user says to build, start or resume a plan. Also the punch list, what the user reports from the manual test after the hand-off.
 ---
 
 # Orchestrated build session
@@ -36,6 +36,7 @@ Read [the state file and worker brief](references/state.md) before step 1.
 9. **Prove each release.** Walk its acceptance journeys on the combined result with
    `workflow-verify` and `qa`. The next release starts after this checkpoint is green.
 10. **Hand off.** Finish with `workflow-handoff` and stop for the user's manual test.
+    What the user reports from it follows § Punch list.
 
 ## Workers
 
@@ -64,6 +65,30 @@ Read [the state file and worker brief](references/state.md) before step 1.
   rewrite the brief, or ask the user.
 - **Waiting.** Follow the host's completion events. While workers run, prepare
   reviews and proof.
+
+## Punch list
+
+What the user reports from the manual test after the hand-off is a punch list. Fix
+each item in minutes, inside its own scope, on the build's branch. Review and ship run
+every suite and CI check afterwards and catch the rest.
+
+1. **Reproduce it once** on the running build with a screenshot, a measurement or a
+   short script that shows the user's symptom. Run `diagnosing-bugs` only when that
+   leaves the cause unclear.
+2. **Fix it** on the build's branch, changing only the files the item needs. Report
+   anything else you notice as a finding.
+3. **Test the change:** a test at the nearest seam when one is quick to write, the
+   changed files' own tests, and type and lint checks on those files. That is the
+   whole test run.
+4. **Check it** on the running build with one screenshot at the size the user
+   reported, plus phone width for a layout fix.
+5. **Commit.** Add one line to the state file (the report, the cause, the commit) and
+   update the head revision in the review-and-ship prompt.
+6. **Reply** with the cause in one sentence, the change, the screenshot and how to
+   try it.
+
+An item that needs a new interface, a shared component or a product decision goes to
+the user with its size before work starts.
 
 ## Limits
 

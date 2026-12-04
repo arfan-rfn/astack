@@ -22,6 +22,7 @@ user asks. Load `unslop` before writing prose.
 | Small | One to three files, behavior changes, no new interface | `diagnosing-bugs` for a bug, `tdd`, `verify`, `review`, `ship` |
 | Medium | A feature inside existing boundaries | `office-hours`, `autoplan`, `tdd`, `verify`, `observability-and-instrumentation`, `review`, `qa`, `ship`, `land-and-deploy` |
 | Large | A new boundary, interface or service, or an idea that takes more than two sentences to state | `grill-me`, `office-hours`, `autoplan`, `workflow-build`, `workflow-verify`, `qa`, `workflow-handoff`, then in a later session `review`, `cso`, `ship`, `land-and-deploy`, `canary` |
+| Punch list | What the user reports from the manual test of a handed-off build | the punch list in `workflow-build`, on the build's branch |
 
 A repository without `CONSTRAINTS.md` runs `constraint-driven-development` once,
 before its first build. Later features read the file.
@@ -60,8 +61,8 @@ mockups. Then write the build prompt for a fresh session.
   the acceptance evidence. `qa` walks each journey on the real CLI, API, browser or
   device. Passing unit tests leave the journeys unproven.
 - **Stop for the manual test.** Finish the build with `workflow-handoff` and wait.
-  The user's change requests after testing go through `tdd` and `verify` on the same
-  branch.
+  What the user reports from that test is the Punch list tier: fixed in minutes, with
+  the full suites left to review and ship.
 
 ## Review, ship and land
 

@@ -50,7 +50,10 @@ Start a fresh agent session in any project and ask:
 
 workflow-cycle sizes each request as trivial, small, medium or large and runs only
 that tier's stages. Constraints are written once per repo. Build sessions prove the
-feature and stop for your manual test. Ship is done when every pull request has green
+feature, hand it to you with the servers running, screenshots and a review-and-ship
+prompt to paste, and stop for your manual test. What you find there is a punch list,
+fixed in minutes on the same branch; the full checks run at review and ship. Ship is
+done when every pull request has green
 checks on its head commit or sits in a repository with no CI. Review, ship and deploy
 each start on your word. Existing
 project rules, test commands, model choices, and production boundaries stay in force.
