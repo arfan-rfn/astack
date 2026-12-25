@@ -1,0 +1,5 @@
+interface:
+  display_name: "Workflow Build"
+  short_description: "Build an approved plan, started by you"
+policy:
+  allow_implicit_invocation: false

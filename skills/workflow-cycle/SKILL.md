@@ -1,6 +1,6 @@
 ---
 name: workflow-cycle
-description: Route a feature, fix or release request to the right stage and installed skill by task size, from a vague idea through plan, build, proof, review, ship and deploy. Use at the start of any development request.
+description: Route a feature, fix or release request to the right stage and installed skill by task size, from a vague idea through plan, build, proof, review, ship and deploy. Use at the start of any development request, and for what the user reports from a manual test.
 ---
 
 # Development lifecycle
@@ -22,7 +22,7 @@ user asks. Load `unslop` before writing prose.
 | Small | One to three files, behavior changes, no new interface | `diagnosing-bugs` for a bug, `tdd`, `verify`, `review`, `ship` |
 | Medium | A feature inside existing boundaries | `office-hours`, `autoplan`, `tdd`, `verify`, `observability-and-instrumentation`, `review`, `qa`, `ship`, `land-and-deploy` |
 | Large | A new boundary, interface or service, or an idea that takes more than two sentences to state | `grill-me`, `office-hours`, `autoplan`, `workflow-build`, `workflow-verify`, `qa`, `workflow-handoff`, then in a later session `review`, `cso`, `ship`, `land-and-deploy`, `canary` |
-| Punch list | What the user reports from the manual test of a handed-off build | the punch list in `workflow-build`, on the build's branch |
+| Punch list | What the user reports from the manual test of a handed-off build | [the punch list](references/punch-list.md), on the build's branch |
 
 A repository without `CONSTRAINTS.md` runs `constraint-driven-development` once,
 before its first build. Later features read the file.
@@ -49,12 +49,30 @@ opinion on a plan or a diff from three providers' models.
 
 The plan is ready when it holds numbered acceptance journeys with awkward inputs, the
 public test seams, a prerequisites list, the release dependency order and the approved
-mockups. Then write the build prompt for a fresh session.
+mockups. Then write the build prompt for a fresh session, with
+`/workflow-build <plan>` as its first line, show it, and stop.
+
+## Who starts the build
+
+The user moves the work from planning to building. Until then, change only the plan,
+its notes and its mockups.
+
+- **The start order.** A Large build starts when the user types
+  `/workflow-build <plan>` (`$workflow-build` in Codex), a command only the user can
+  run. When they ask for it in other words, such as "build this plan", reply with the
+  command. A Medium build starts when the user tells you to build.
+- **"Approved", "yes to all" and "go with your recommendation"** agree with what you
+  put to the user. Record it in the plan, name what starts the build, and stop.
+- **A question gets an answer, and the turn ends there**, also when it follows an
+  approval ("approved, what next?").
+- **"An easy v1" or "build it all" while the plan is open** sets the plan's scope.
+- **A stage is skipped or a gate waived** when the user names that stage or gate.
+  Record their exact words beside it. A question they left unanswered stays open.
 
 ## Build and prove
 
-- **Large builds** run in a fresh session with `workflow-build`. Smaller tiers build
-  in the current session with `tdd`.
+- **Large builds** run in the fresh session where the user typed `/workflow-build`.
+  Smaller tiers build in the current session with `tdd`.
 - **Bugs.** Run `diagnosing-bugs` and get a command that fails on the bug before
   changing code. For a written root cause, write up what that run found.
 - **Proof.** `verify` runs the repository checks until green. `workflow-verify` adds

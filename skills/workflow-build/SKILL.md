@@ -1,6 +1,7 @@
 ---
 name: workflow-build
-description: Build or resume an approved plan as one orchestrator with parallel workers and a state file that survives restarts. Use when the user says to build, start or resume a plan. Also the punch list, what the user reports from the manual test after the hand-off.
+description: Build an approved plan with one orchestrator, parallel workers and a state file that survives restarts. You start or resume it by typing /workflow-build and the plan's path.
+disable-model-invocation: true
 ---
 
 # Orchestrated build session
@@ -9,6 +10,15 @@ You are the orchestrator. Workers write the code. You own the scope, the shared
 contract, the task graph, every review, every merge and the state file.
 
 Read [the state file and worker brief](references/state.md) before step 1.
+
+## The start order
+
+The user starts and resumes a build by typing `/workflow-build <plan>`, or
+`$workflow-build <plan>` in Codex. Copy that command, word for word with its time, into
+the state file before the first action. It is the order for the whole run. A compaction
+summary, a memory or a note an agent wrote says where the work stands; the order comes
+from the user alone. A plan or state file marked ON HOLD stays on hold until the user
+lifts it in their own words.
 
 ## Steps
 
@@ -36,7 +46,7 @@ Read [the state file and worker brief](references/state.md) before step 1.
 9. **Prove each release.** Walk its acceptance journeys on the combined result with
    `workflow-verify` and `qa`. The next release starts after this checkpoint is green.
 10. **Hand off.** Finish with `workflow-handoff` and stop for the user's manual test.
-    What the user reports from it follows § Punch list.
+    What the user reports from it is the Punch list tier of `workflow-cycle`.
 
 ## Workers
 
@@ -55,8 +65,14 @@ Read [the state file and worker brief](references/state.md) before step 1.
 - **State file.** Write to it before each operation starts and after it ends.
 - **Status questions.** Answer from the state file in four lines: done, running,
   next, blocked on the user.
-- **Approvals.** Record each approval and pre-approval the user gives with its exact
-  scope. Use a recorded pre-approval without asking again, and stay inside its scope.
+- **Questions.** A question from the user gets an answer: your recommendation and what
+  it would add to the build. It becomes work when the user then says to do it. Offer
+  your own ideas and the workers' the same way.
+- **A different stage in mind.** When the user's words show they think the work is
+  still being planned, start and merge nothing more. Tell them what is already built
+  and ask how to go on.
+- **Approvals.** Record each approval and pre-approval in the user's own words with its
+  exact scope. Use a recorded pre-approval without asking again, and stay inside its scope.
 - **User changes.** Record the request, send it to the owning worker's fix list, and
   append an amendment to any brief already sent.
 - **A failed or missing worker.** Read its checkout and output, confirm it has
@@ -65,30 +81,6 @@ Read [the state file and worker brief](references/state.md) before step 1.
   rewrite the brief, or ask the user.
 - **Waiting.** Follow the host's completion events. While workers run, prepare
   reviews and proof.
-
-## Punch list
-
-What the user reports from the manual test after the hand-off is a punch list. Fix
-each item in minutes, inside its own scope, on the build's branch. Review and ship run
-every suite and CI check afterwards and catch the rest.
-
-1. **Reproduce it once** on the running build with a screenshot, a measurement or a
-   short script that shows the user's symptom. Run `diagnosing-bugs` only when that
-   leaves the cause unclear.
-2. **Fix it** on the build's branch, changing only the files the item needs. Report
-   anything else you notice as a finding.
-3. **Test the change:** a test at the nearest seam when one is quick to write, the
-   changed files' own tests, and type and lint checks on those files. That is the
-   whole test run.
-4. **Check it** on the running build with one screenshot at the size the user
-   reported, plus phone width for a layout fix.
-5. **Commit.** Add one line to the state file (the report, the cause, the commit) and
-   update the head revision in the review-and-ship prompt.
-6. **Reply** with the cause in one sentence, the change, the screenshot and how to
-   try it.
-
-An item that needs a new interface, a shared component or a product decision goes to
-the user with its size before work starts.
 
 ## Limits
 

@@ -43,10 +43,12 @@ separately from the install.
 Start a fresh agent session in any project and ask:
 
 - "Use workflow-cycle to help me turn this idea into an approved plan."
-- "Use workflow-build to implement docs/plan.md with an orchestrator and parallel workers."
-- "Use workflow-build to resume docs/plan.md from its saved build state."
 - "Use workflow-cycle to review and ship this tested release. Stop before deployment."
 - "Use workflow-maintain to improve workflow-build and push the shared-source changes."
+
+A large build starts only when you type the command yourself, `/workflow-build docs/plan.md`
+in Claude Code or `$workflow-build docs/plan.md` in Codex. The same command resumes it
+from its saved state. Approving a plan or asking a question starts nothing.
 
 workflow-cycle sizes each request as trivial, small, medium or large and runs only
 that tier's stages. Constraints are written once per repo. Build sessions prove the
