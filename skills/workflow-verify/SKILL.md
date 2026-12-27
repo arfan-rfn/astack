@@ -5,14 +5,14 @@ description: Collect acceptance evidence for the current revision before reporti
 
 # Verify the current revision
 
-1. **Checks.** Run the project's checks at the required scope, with gstack `verify`
+1. **Checks.** Run the project's checks at the required scope, with gstack `build-check`
    where installed. Before a build's hand-off that scope is the full suite once: a
    run limited to changed files leaves out tests that import none of them, such as
    guards that scan files. Fix the code until they pass. The checks, coverage floors and
    database serialization stay as the project defines them.
-2. **Journeys.** Walk every accepted journey through its real interface, including
-   awkward inputs and failures. Use the project's QA procedure and gstack `qa` for
-   the matching CLI, API, browser or device. A CLI is tested from the shell.
+2. **Journeys.** Walk every accepted journey yourself, as a user would, on the real
+   CLI, API, browser or device, including awkward inputs and failures. Follow the
+   project's QA procedure. A CLI is tested from the shell.
 3. **Record.** For each check and journey, write the command, working directory, exit
    status, revision and evidence path. Keep the original failure beside its fix.
 4. **Label the evidence** as static inspection, fixture replay, live run or

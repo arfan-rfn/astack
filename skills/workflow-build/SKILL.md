@@ -44,7 +44,7 @@ lifts it in their own words.
 8. **Merge.** Merge accepted work in dependency order and rerun the checks on the
    combined result. A task is `integrated` when those checks pass.
 9. **Prove each release.** Walk its acceptance journeys on the combined result with
-   `workflow-verify` and `qa`. The next release starts after this checkpoint is green.
+   `workflow-verify`. The next release starts after this checkpoint is green.
 10. **Hand off.** Finish with `workflow-handoff` and stop for the user's manual test.
     What the user reports from it is the Punch list tier of `workflow-cycle`.
 

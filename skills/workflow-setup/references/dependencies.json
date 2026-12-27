@@ -30,7 +30,8 @@
   ],
   "gstack": {
     "repository": "garrytan/gstack",
-    "revision": "0ead11c8e20a82e249f36c3abf89599dfe602324",
-    "required": ["office-hours", "autoplan", "plan-ceo-review", "plan-design-review", "plan-devex-review", "verify", "review", "qa", "cso", "ship", "land-and-deploy", "canary", "browse", "write-skill"]
+    "revision": "2479bc402c0965c7c783e20e2a1f306a17a7d007",
+    "required": ["office-hours", "autoplan", "plan-ceo-review", "plan-design-review", "plan-eng-review", "build-check", "review", "gstack-ship", "land-and-deploy", "canary", "browse", "write-skill"],
+    "add_include": ["plan-design-review", "build-check", "land-and-deploy", "canary", "browse", "write-skill"]
   }
 }

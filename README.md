@@ -33,7 +33,7 @@ place to maintain shared sources and selected revisions:
 - Addy Osmani: constraint-driven development, interface design, and observability.
 - Cursor's pstack plugin: unslop, applied to all prose.
 - Theo Browne's tstack: babysit-pr, which watches a pull request through CI and review bots, leaving-pr-comments, which labels the comments an agent posts for you, and council, which asks three models from different providers to review when you say "council".
-- Gstack: office-hours, autoplan and the three standalone plan reviews, verify, review, QA, security review, ship, land-and-deploy, canary, browse, and write-skill.
+- Gstack: office-hours, autoplan and the three standalone plan reviews, build-check, review, gstack-ship, land-and-deploy, canary, browse, and write-skill.
 
 Gstack uses its own setup, which workflow-setup runs. Browser readiness is reported
 separately from the install.

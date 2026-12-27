@@ -54,8 +54,9 @@ gstack has its own installer. The skills CLI and a Markdown copy both leave it b
 2. An existing checkout at another revision, or with local changes, is the user's.
    Show its revision and status and ask before moving it.
 3. Check out the pinned revision and read its `setup` script.
-4. Run `./setup --host claude --no-prefix --no-team`, then the same with
-   `--host codex`, one at a time. Add `--no-browser` only when the user asks.
+4. Run `./setup --host claude --no-prefix --no-team --add-include <gstack.add_include>`,
+   then the same with `--host codex`, one at a time. A plain setup leaves out the skills
+   in `gstack.add_include`. Add `--no-browser` only when the user asks.
 5. Run `./setup --status`. Every skill under `gstack.required` is registered under
    its short name, for example `review`. Record a browser that failed to install as a
    missing capability.

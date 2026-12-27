@@ -18,10 +18,10 @@ user asks. Load `unslop` before writing prose.
 
 | Tier | Fits | Stages in order |
 |---|---|---|
-| Trivial | One file, behavior unchanged | `verify`, `ship` |
-| Small | One to three files, behavior changes, no new interface | `diagnosing-bugs` for a bug, `tdd`, `verify`, `review`, `ship` |
-| Medium | A feature inside existing boundaries | `office-hours`, `autoplan`, `tdd`, `verify`, `observability-and-instrumentation`, `review`, `qa`, `ship`, `land-and-deploy` |
-| Large | A new boundary, interface or service, or an idea that takes more than two sentences to state | `grill-me`, `office-hours`, `autoplan`, `workflow-build`, `workflow-verify`, `qa`, `workflow-handoff`, then in a later session `review`, `cso`, `ship`, `land-and-deploy`, `canary` |
+| Trivial | One file, behavior unchanged | `build-check`, `gstack-ship` |
+| Small | One to three files, behavior changes, no new interface | `diagnosing-bugs` for a bug, `tdd`, `build-check`, `review`, `gstack-ship` |
+| Medium | A feature inside existing boundaries | `office-hours`, `autoplan`, `tdd`, `build-check`, `observability-and-instrumentation`, `review`, `workflow-verify`, `gstack-ship`, `land-and-deploy` |
+| Large | A new boundary, interface or service, or an idea that takes more than two sentences to state | `grill-me`, `office-hours`, `autoplan`, `workflow-build`, `workflow-verify`, `workflow-handoff`, then in a later session `review`, a security audit, `gstack-ship`, `land-and-deploy`, `canary` |
 | Punch list | What the user reports from the manual test of a handed-off build | [the punch list](references/punch-list.md), on the build's branch |
 
 A repository without `CONSTRAINTS.md` runs `constraint-driven-development` once,
@@ -37,9 +37,8 @@ opinion on a plan or a diff from three providers' models.
 - **One decision at a time.** Ask each open decision as its own question, with your
   recommendation and the real cost of each option.
 - **Plan reviews.** `autoplan` runs the CEO, design, engineering and developer
-  experience reviews, so the plan is reviewed once. The engineering review runs only
-  inside `autoplan`. Run `plan-ceo-review`, `plan-design-review` or `plan-devex-review`
-  alone when the user names it.
+  experience reviews, so the plan is reviewed once. Run `plan-ceo-review`,
+  `plan-design-review` or `plan-eng-review` alone when the user names it.
 - **A later release of an approved plan** starts at plan review. It skips `grill-me`
   and `office-hours`.
 - **Screens.** For UI work, show a mockup of every screen the plan touches and open it
@@ -75,9 +74,9 @@ its notes and its mockups.
   Smaller tiers build in the current session with `tdd`.
 - **Bugs.** Run `diagnosing-bugs` and get a command that fails on the bug before
   changing code. For a written root cause, write up what that run found.
-- **Proof.** `verify` runs the repository checks until green. `workflow-verify` adds
-  the acceptance evidence. `qa` walks each journey on the real CLI, API, browser or
-  device. Passing unit tests leave the journeys unproven.
+- **Proof.** `build-check` runs the repository checks until green. `workflow-verify`
+  walks each journey on the real CLI, API, browser or device and records the
+  evidence. Passing unit tests leave the journeys unproven.
 - **Stop for the manual test.** Finish the build with `workflow-handoff` and wait.
   What the user reports from that test is the Punch list tier: fixed in minutes, with
   the full suites left to review and ship.
@@ -89,7 +88,9 @@ Each of these stages starts on the user's word for this release.
 - **Review.** Run `review` on the real diff. Fix accepted findings, rerun the affected
   checks and journeys, and send findings outside the release to the project's TODO
   list. One review round and one fix round.
-- **Ship.** Run `ship`. In the same turn, on a repository with CI configured, run
+- **Security audit.** For a Large release, audit the diff and the code it touches for
+  security problems. Handle the findings as review findings.
+- **Ship.** Run `gstack-ship`. In the same turn, on a repository with CI configured, run
   `babysit-pr` on every pull request from the moment it opens, and stop watching when
   every check on its head commit has finished. Ship is done when each pull request has
   green checks on its head commit or sits in a repository with no CI. Fix a failing
